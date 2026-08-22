@@ -1,7 +1,14 @@
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.log
+
+.venv/
 venv/
+
 .env
-api_tests/report.html
+*.log
+
+report.html
+artifacts/
+screenshots/
 web_tests/screenshots/
