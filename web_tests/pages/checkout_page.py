@@ -13,6 +13,8 @@ class CheckoutPage:
     FINISH = (By.ID, "finish")
 
     COMPLETE_HEADER = (By.CLASS_NAME, "complete-header")
+    
+    ERROR_MESSAGE = (By.CSS_SELECTOR, "h3[data-test='error']")
 
     def __init__(self, driver):
         self.driver = driver
