@@ -13,9 +13,13 @@ class CheckoutPage:
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 15)
+        self.wait = WebDriverWait(driver, 30)
 
     def fill(self):
+        self.wait.until(
+            EC.url_contains("checkout-step-one.html")
+        )
+
         self.wait.until(
             EC.visibility_of_element_located(self.FIRST_NAME)
         ).send_keys("Vinicius")
@@ -32,6 +36,15 @@ class CheckoutPage:
         )
 
     def finish(self):
+        finish_button = self.wait.until(
+            EC.presence_of_element_located(self.FINISH)
+        )
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            finish_button
+        )
+
         self.wait.until(
             EC.element_to_be_clickable(self.FINISH)
         ).click()
