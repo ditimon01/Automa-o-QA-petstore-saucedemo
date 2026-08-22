@@ -48,23 +48,23 @@ class CheckoutPage:
         try:
             self.wait.until(
                 lambda driver:
-                    driver.find_element(*self.FIRST_NAME).get_dom_property("value") == "Vinicius"
-                    and driver.find_element(*self.LAST_NAME).get_dom_property("value") == "Azevedo"
-                    and driver.find_element(*self.POSTAL_CODE).get_dom_property("value") == "64000"
+                    driver.find_element(*self.FIRST_NAME).get_property("value") == "Vinicius"
+                    and driver.find_element(*self.LAST_NAME).get_property("value") == "Azevedo"
+                    and driver.find_element(*self.POSTAL_CODE).get_property("value") == "64000"
             )
 
         except TimeoutException:
             print(
                 "First Name value:",
-                self.driver.find_element(*self.FIRST_NAME).get_dom_property("value")
+                self.driver.find_element(*self.FIRST_NAME).get_property("value")
             )
             print(
                 "Last Name value:",
-                self.driver.find_element(*self.LAST_NAME).get_dom_property("value")
+                self.driver.find_element(*self.LAST_NAME).get_property("value")
             )
             print(
                 "Postal Code value:",
-                self.driver.find_element(*self.POSTAL_CODE).get_dom_property("value")
+                self.driver.find_element(*self.POSTAL_CODE).get_property("value")
             )
             raise
 
