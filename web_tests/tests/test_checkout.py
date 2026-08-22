@@ -1,9 +1,11 @@
-from web_tests.pages.login_page import LoginPage
-from web_tests.pages.inventory_page import InventoryPage
 from web_tests.pages.cart_page import CartPage
 from web_tests.pages.checkout_page import CheckoutPage
+from web_tests.pages.inventory_page import InventoryPage
+from web_tests.pages.login_page import LoginPage
+
 
 def test_buy_product(driver):
+
     login = LoginPage(driver)
     login.open()
     login.login("standard_user", "secret_sauce")

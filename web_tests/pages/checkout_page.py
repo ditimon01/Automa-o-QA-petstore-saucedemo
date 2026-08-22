@@ -8,12 +8,14 @@ class CheckoutPage:
     LAST_NAME = (By.ID, "last-name")
     POSTAL_CODE = (By.ID, "postal-code")
     CONTINUE = (By.ID, "continue")
+
     FINISH = (By.ID, "finish")
+
     COMPLETE_HEADER = (By.CLASS_NAME, "complete-header")
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 30)
+        self.wait = WebDriverWait(driver, 15)
 
     def fill(self):
         self.wait.until(
@@ -24,8 +26,13 @@ class CheckoutPage:
             EC.visibility_of_element_located(self.FIRST_NAME)
         ).send_keys("Vinicius")
 
-        self.driver.find_element(*self.LAST_NAME).send_keys("Azevedo")
-        self.driver.find_element(*self.POSTAL_CODE).send_keys("64000-000")
+        self.wait.until(
+            EC.visibility_of_element_located(self.LAST_NAME)
+        ).send_keys("Azevedo")
+
+        self.wait.until(
+            EC.visibility_of_element_located(self.POSTAL_CODE)
+        ).send_keys("64000-000")
 
         self.wait.until(
             EC.element_to_be_clickable(self.CONTINUE)
@@ -36,18 +43,13 @@ class CheckoutPage:
         )
 
     def finish(self):
-        finish_button = self.wait.until(
-            EC.presence_of_element_located(self.FINISH)
-        )
-
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            finish_button
-        )
-
         self.wait.until(
             EC.element_to_be_clickable(self.FINISH)
         ).click()
+
+        self.wait.until(
+            EC.url_contains("checkout-complete.html")
+        )
 
     def get_success_message(self):
         return self.wait.until(
