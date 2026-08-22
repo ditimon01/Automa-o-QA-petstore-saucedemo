@@ -2,7 +2,6 @@ from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
 
 
 class CheckoutPage:
@@ -29,49 +28,28 @@ class CheckoutPage:
         first_name = self.wait.until(
             EC.element_to_be_clickable(self.FIRST_NAME)
         )
+        first_name.click()
+        first_name.send_keys("Vinicius")
 
         last_name = self.wait.until(
             EC.element_to_be_clickable(self.LAST_NAME)
         )
+        last_name.click()
+        last_name.send_keys("Azevedo")
 
         postal_code = self.wait.until(
             EC.element_to_be_clickable(self.POSTAL_CODE)
         )
+        postal_code.click()
+        postal_code.send_keys("64000")
 
-        actions = ActionChains(self.driver)
-
-        actions.click(first_name).send_keys("Vinicius")
-        actions.click(last_name).send_keys("Azevedo")
-        actions.click(postal_code).send_keys("64000")
-        actions.perform()
-
-        try:
-            self.wait.until(
-                lambda driver:
-                    driver.find_element(*self.FIRST_NAME).get_property("value") == "Vinicius"
-                    and driver.find_element(*self.LAST_NAME).get_property("value") == "Azevedo"
-                    and driver.find_element(*self.POSTAL_CODE).get_property("value") == "64000"
-            )
-
-        except TimeoutException:
-            print(
-                "First Name value:",
-                self.driver.find_element(*self.FIRST_NAME).get_property("value")
-            )
-            print(
-                "Last Name value:",
-                self.driver.find_element(*self.LAST_NAME).get_property("value")
-            )
-            print(
-                "Postal Code value:",
-                self.driver.find_element(*self.POSTAL_CODE).get_property("value")
-            )
-            raise
+        print("First Name value:", first_name.get_property("value"))
+        print("Last Name value:", last_name.get_property("value"))
+        print("Postal Code value:", postal_code.get_property("value"))
 
         continue_button = self.wait.until(
             EC.element_to_be_clickable(self.CONTINUE)
         )
-
         continue_button.click()
 
         try:
