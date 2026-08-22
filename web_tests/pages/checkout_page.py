@@ -22,25 +22,51 @@ class CheckoutPage:
             EC.url_contains("checkout-step-one.html")
         )
 
-        self.wait.until(
+        first_name = self.wait.until(
             EC.visibility_of_element_located(self.FIRST_NAME)
-        ).send_keys("Vinicius")
-
-        self.wait.until(
-            EC.visibility_of_element_located(self.LAST_NAME)
-        ).send_keys("Azevedo")
-
-        self.wait.until(
-            EC.visibility_of_element_located(self.POSTAL_CODE)
-        ).send_keys("64000-000")
-
-        self.wait.until(
-            EC.element_to_be_clickable(self.CONTINUE)
-        ).click()
-
-        self.wait.until(
-            EC.url_contains("checkout-step-two.html")
         )
+        last_name = self.wait.until(
+            EC.visibility_of_element_located(self.LAST_NAME)
+        )
+        postal_code = self.wait.until(
+            EC.visibility_of_element_located(self.POSTAL_CODE)
+        )
+
+        first_name.clear()
+        first_name.send_keys("Vinicius")
+
+        last_name.clear()
+        last_name.send_keys("Azevedo")
+
+        postal_code.clear()
+        postal_code.send_keys("64000")
+
+        self.wait.until(
+            lambda driver:
+                first_name.get_attribute("value") == "Vinicius"
+                and last_name.get_attribute("value") == "Azevedo"
+                and postal_code.get_attribute("value") == "64000"
+        )
+
+        continue_button = self.wait.until(
+            EC.element_to_be_clickable(self.CONTINUE)
+        )
+
+        continue_button.click()
+
+        try:
+            self.wait.until(
+                EC.url_contains("checkout-step-two.html")
+            )
+        except:
+            print(f"Current URL: {self.driver.current_url}")
+
+            errors = self.driver.find_elements(*self.ERROR_MESSAGE)
+
+            if errors:
+                print(f"Checkout error: {errors[0].text}")
+
+            raise
 
     def finish(self):
         self.wait.until(
