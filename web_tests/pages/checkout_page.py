@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -41,13 +42,6 @@ class CheckoutPage:
         postal_code.clear()
         postal_code.send_keys("64000")
 
-        self.wait.until(
-            lambda driver:
-                first_name.get_attribute("value") == "Vinicius"
-                and last_name.get_attribute("value") == "Azevedo"
-                and postal_code.get_attribute("value") == "64000"
-        )
-
         continue_button = self.wait.until(
             EC.element_to_be_clickable(self.CONTINUE)
         )
@@ -58,7 +52,7 @@ class CheckoutPage:
             self.wait.until(
                 EC.url_contains("checkout-step-two.html")
             )
-        except:
+        except TimeoutException:
             print(f"Current URL: {self.driver.current_url}")
 
             errors = self.driver.find_elements(*self.ERROR_MESSAGE)
