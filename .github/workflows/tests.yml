@@ -1,40 +1,68 @@
-name: API Tests
+name: Automated Tests
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
-  run-tests:
+  api-tests:
+    name: API Tests
     runs-on: ubuntu-latest
 
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
+      PYTHONPATH: ${{ github.workspace }}
 
     steps:
-      - name: Set PYTHONPATH
-        run: echo "PYTHONPATH=$PYTHONPATH:$(pwd)" >> $GITHUB_ENV
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
-      - name: Run tests
-        run: |
-          xvfb-run -a pytest -v --html=report.html --self-contained-html
+      - name: Run API tests
+        run: pytest api_tests/ -v --html=api-report.html --self-contained-html
 
-      - name: Upload report
+      - name: Upload API report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report
-          path: report.html
+          name: api-test-report
+          path: api-report.html
+
+  e2e-tests:
+    name: E2E Tests
+    runs-on: windows-latest
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run E2E tests
+        run: pytest web_tests/ -v --html=e2e-report.html --self-contained-html
+
+      - name: Upload E2E report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-report
+          path: e2e-report.html
