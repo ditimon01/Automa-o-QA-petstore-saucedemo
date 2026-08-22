@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -8,8 +9,12 @@ class CheckoutPage:
     LAST_NAME = (By.ID, "last-name")
     POSTAL_CODE = (By.ID, "postal-code")
     CONTINUE = (By.ID, "continue")
+
     FINISH = (By.ID, "finish")
+
     COMPLETE_HEADER = (By.CLASS_NAME, "complete-header")
+    
+    ERROR_MESSAGE = (By.CSS_SELECTOR, "h3[data-test='error']")
 
     def __init__(self, driver):
         self.driver = driver
@@ -17,15 +22,28 @@ class CheckoutPage:
 
     def fill(self):
         self.wait.until(
-            EC.visibility_of_element_located(self.FIRST_NAME)
-        ).send_keys("Vinicius")
+            EC.url_contains("checkout-step-one.html")
+        )
 
-        self.driver.find_element(*self.LAST_NAME).send_keys("Azevedo")
-        self.driver.find_element(*self.POSTAL_CODE).send_keys("64000-000")
+        first_name = self.wait.until(
+            EC.element_to_be_clickable(self.FIRST_NAME)
+        )
+        first_name.send_keys("Vinicius")
 
-        self.wait.until(
+        last_name = self.wait.until(
+            EC.element_to_be_clickable(self.LAST_NAME)
+        )
+        last_name.send_keys("Azevedo")
+
+        postal_code = self.wait.until(
+            EC.element_to_be_clickable(self.POSTAL_CODE)
+        )
+        postal_code.send_keys("64000")
+
+        continue_button = self.wait.until(
             EC.element_to_be_clickable(self.CONTINUE)
-        ).click()
+        )
+        continue_button.click()
 
         self.wait.until(
             EC.url_contains("checkout-step-two.html")
@@ -35,6 +53,10 @@ class CheckoutPage:
         self.wait.until(
             EC.element_to_be_clickable(self.FINISH)
         ).click()
+
+        self.wait.until(
+            EC.url_contains("checkout-complete.html")
+        )
 
     def get_success_message(self):
         return self.wait.until(
