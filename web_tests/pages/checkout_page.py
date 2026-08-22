@@ -28,44 +28,26 @@ class CheckoutPage:
         first_name = self.wait.until(
             EC.element_to_be_clickable(self.FIRST_NAME)
         )
-        first_name.click()
         first_name.send_keys("Vinicius")
 
         last_name = self.wait.until(
             EC.element_to_be_clickable(self.LAST_NAME)
         )
-        last_name.click()
         last_name.send_keys("Azevedo")
 
         postal_code = self.wait.until(
             EC.element_to_be_clickable(self.POSTAL_CODE)
         )
-        postal_code.click()
         postal_code.send_keys("64000")
-
-        print("First Name value:", first_name.get_property("value"))
-        print("Last Name value:", last_name.get_property("value"))
-        print("Postal Code value:", postal_code.get_property("value"))
 
         continue_button = self.wait.until(
             EC.element_to_be_clickable(self.CONTINUE)
         )
         continue_button.click()
 
-        try:
-            self.wait.until(
-                EC.url_contains("checkout-step-two.html")
-            )
-
-        except TimeoutException:
-            print(f"Current URL: {self.driver.current_url}")
-
-            errors = self.driver.find_elements(*self.ERROR_MESSAGE)
-
-            if errors:
-                print(f"Checkout error: {errors[0].text}")
-
-            raise
+        self.wait.until(
+            EC.url_contains("checkout-step-two.html")
+        )
 
     def finish(self):
         self.wait.until(
