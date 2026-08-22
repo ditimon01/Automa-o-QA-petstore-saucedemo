@@ -54,15 +54,27 @@ class CheckoutPage:
             self.wait.until(
                 EC.url_contains("checkout-step-two.html")
             )
+
         except TimeoutException:
-            print(f"Current URL: {self.driver.current_url}")
+            self.driver.execute_script(
+                "arguments[0].click();",
+                continue_button
+            )
 
-            errors = self.driver.find_elements(*self.ERROR_MESSAGE)
+            try:
+                self.wait.until(
+                    EC.url_contains("checkout-step-two.html")
+                )
 
-            if errors:
-                print(f"Checkout error: {errors[0].text}")
+            except TimeoutException:
+                print(f"Current URL: {self.driver.current_url}")
 
-            raise
+                errors = self.driver.find_elements(*self.ERROR_MESSAGE)
+
+                if errors:
+                    print(f"Checkout error: {errors[0].text}")
+
+                raise
 
     def finish(self):
         self.wait.until(
