@@ -4,7 +4,6 @@ from web_tests.pages.cart_page import CartPage
 from web_tests.pages.checkout_page import CheckoutPage
 
 def test_buy_product(driver):
-
     login = LoginPage(driver)
     login.open()
     login.login("standard_user", "secret_sauce")
@@ -20,4 +19,4 @@ def test_buy_product(driver):
     checkout.fill()
     checkout.finish()
 
-    assert "checkout-complete" in driver.current_url or "complete" in driver.page_source
+    assert checkout.get_success_message() == "Thank you for your order!"
