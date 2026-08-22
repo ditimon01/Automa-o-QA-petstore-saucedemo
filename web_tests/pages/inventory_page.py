@@ -22,10 +22,22 @@ class InventoryPage:
         )
 
     def go_to_cart(self):
-        self.wait.until(
+        cart = self.wait.until(
             EC.element_to_be_clickable(self.CART)
-        ).click()
-
-        self.wait.until(
-            EC.url_contains("cart.html")
         )
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            cart
+        )
+
+        cart.click()
+
+        try:
+            self.wait.until(
+                EC.url_contains("cart.html")
+            )
+        except:
+            print(f"Current URL: {self.driver.current_url}")
+            print(f"Cart href: {cart.get_attribute('href')}")
+            raise
