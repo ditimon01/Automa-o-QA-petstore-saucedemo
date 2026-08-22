@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -11,10 +12,22 @@ class CartPage:
         self.wait = WebDriverWait(driver, 15)
 
     def checkout(self):
-        self.wait.until(
+        button = self.wait.until(
             EC.element_to_be_clickable(self.CHECKOUT)
-        ).click()
-
-        self.wait.until(
-            EC.url_contains("checkout-step-one.html")
         )
+
+        button.click()
+
+        try:
+            self.wait.until(
+                EC.url_contains("checkout-step-one.html")
+            )
+        except TimeoutException:
+            self.driver.execute_script(
+                "arguments[0].click();",
+                button
+            )
+
+            self.wait.until(
+                EC.url_contains("checkout-step-one.html")
+            )

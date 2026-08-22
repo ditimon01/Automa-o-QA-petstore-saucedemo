@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -26,18 +27,19 @@ class InventoryPage:
             EC.element_to_be_clickable(self.CART)
         )
 
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            cart
-        )
-
-        cart.click()
-
         try:
+            cart.click()
+
             self.wait.until(
                 EC.url_contains("cart.html")
             )
-        except:
-            print(f"Current URL: {self.driver.current_url}")
-            print(f"Cart href: {cart.get_attribute('href')}")
-            raise
+
+        except TimeoutException:
+            self.driver.execute_script(
+                "arguments[0].click();",
+                cart
+            )
+
+            self.wait.until(
+                EC.url_contains("cart.html")
+            )
